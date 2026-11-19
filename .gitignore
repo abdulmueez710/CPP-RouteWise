@@ -424,3 +424,24 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Visual Studio temporary & user-specific files
+.vs/
+*.user
+*.suo
+*.db
+*.opendb
+x64/
+x86/
+Debug/
+Release/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.log
+
+# VS Code personal settings & MinGW/g++ outputs
+.vscode/
+*.out
+*.o
