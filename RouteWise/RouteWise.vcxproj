@@ -19,7 +19,11 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="RouteWiseSystem.cpp" />
+    <ClCompile Include="StorageManagement.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="StorageManagement.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
