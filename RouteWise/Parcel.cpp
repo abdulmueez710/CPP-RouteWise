@@ -24,10 +24,10 @@ Parcel::Parcel(int t, int c, const std::string &s, const std::string &d, double 
     : trackingId(t), customerId(c), source(s), destination(d), weight(w),
       priority(p), status(st), urgentSeq(0), dispatchNo(0)
 {
-    // g_liveParcels++;
+    g_liveParcels++;
 }
 
 Parcel::~Parcel()
 {
-    // g_liveParcels--;
+    g_liveParcels--;
 }
