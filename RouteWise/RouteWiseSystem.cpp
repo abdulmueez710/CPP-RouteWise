@@ -1,5 +1,7 @@
 #include <iostream>
 #include "StorageManagement.h"
+#include "DeliveryQueue.h"
+#include "CityGraph.h"
 using namespace std;
 
 void menu()
@@ -62,6 +64,74 @@ int main()
 	     << parcelCount << " parcel(s).\n\n";
 
 	// --------------------------------------------------------
+	//  City graph (RW-401) — built from loaded or default data
+	// --------------------------------------------------------
+	CityGraph cityGraph(MAX);
+
+	if (locCount == 0)
+	{
+		// First run — seed default test data into arrays AND graph
+		cout << "[Graph] No locations found. Loading default city network...\n";
+
+		// --- 8 default locations ---
+		const char* defaultLocs[] = {
+			"Warehouse", "City Center", "University",
+			"Hospital",  "Airport",     "Railway Station",
+			"Industrial Area", "Residential Area"
+		};
+		for (int i = 0; i < 8; i++)
+		{
+			locations[locCount++] = defaultLocs[i];
+			cityGraph.addLocation(defaultLocs[i]);
+		}
+
+		// --- default roads (undirected, distances in km) ---
+		struct RoadSeed { const char* s; const char* d; int w; };
+		RoadSeed seeds[] = {
+			{"Warehouse",        "City Center",      5},
+			{"Warehouse",        "Industrial Area",  4},
+			{"Warehouse",        "Residential Area", 6},
+			{"City Center",      "University",       7},
+			{"City Center",      "Hospital",         3},
+			{"City Center",      "Railway Station",  5},
+			{"University",       "Airport",          6},
+			{"University",       "Hospital",         4},
+			{"Hospital",         "Residential Area", 5},
+			{"Airport",          "Railway Station",  8},
+			{"Industrial Area",  "Railway Station",  7},
+			{"Residential Area", "City Center",      6}
+		};
+		int numSeeds = 12;
+		for (int i = 0; i < numSeeds && roadCount < MAX; i++)
+		{
+			Road* r       = new Road();
+			r->source      = seeds[i].s;
+			r->destination = seeds[i].d;
+			r->distance    = seeds[i].w;
+			roads[roadCount++] = r;
+			cityGraph.addRoad(seeds[i].s, seeds[i].d, seeds[i].w);
+		}
+		cout << "[Graph] Default network ready: "
+		     << locCount << " locations, " << roadCount << " roads.\n";
+	}
+	else
+	{
+		// Subsequent runs — populate graph from loaded arrays
+		for (int i = 0; i < locCount;  i++)
+			cityGraph.addLocation(locations[i]);
+		for (int i = 0; i < roadCount; i++)
+			cityGraph.addRoad(roads[i]->source, roads[i]->destination,
+			                  roads[i]->distance);
+		cout << "[Graph] City network restored: "
+		     << cityGraph.getNumVertices() << " vertices.\n";
+	}
+
+	// --------------------------------------------------------
+	//  Delivery queues
+	// --------------------------------------------------------
+	DeliveryQueue normalQueue;   // FIFO — RW-201
+
+	// --------------------------------------------------------
 	//  Main menu loop
 	// --------------------------------------------------------
 	int choice;
@@ -86,9 +156,31 @@ int main()
 
 			break;
 		case 4:
-			// 4.  Add Normal Delivery Request 
+		{
+			// 4.  Add Normal Delivery Request (RW-201 — FIFO Queue)
+			int tid;
+			cout << "\nEnter Tracking ID (number) to queue for normal delivery: ";
+			cin >> tid;
 
+			bool found = false;
+			for (int i = 0; i < parcelCount; i++)
+			{
+				if (parcels[i]->trackingId == tid)
+				{
+					normalQueue.enqueue(parcels[i]);
+					parcels[i]->status = ST_QUEUED_NORMAL;
+					cout << "[Queue] Parcel " << tid
+					     << " added to Normal Delivery Queue. "
+					     << "Position: " << normalQueue.getSize() << "\n";
+					found = true;
+					break;
+				}
+			}
+			if (!found)
+				cout << "[Queue] Error: Parcel with Tracking ID "
+				     << tid << " not found.\n";
 			break;
+		}
 		case 5:
 			// 5.  Add Urgent Delivery Request 
 
@@ -106,16 +198,16 @@ int main()
 
 			break;
 		case 9:
-			// 9.  Display Pending Deliveries 
-
+			// 9.  Display Pending Deliveries (RW-201)
+			normalQueue.display();
 			break;
 		case 10:
 			// 10. Display Parcel Records 
 
 			break;
 		case 11:
-			// 11. Display City Network 
-
+			// 11. Display City Network (RW-401)
+			cityGraph.displayNetwork();
 			break;
 		case 12:
 			// 12. BFS Network Traversal 

@@ -115,9 +115,9 @@ void StorageManagement::loadRoads(Road** roads, int& count, int maxCap)
 
 //  loadCustomers
 //  File format (fields separated by '|'):
-//      customerID|name|phone|address
+//      id|name|phone|address
 //  Example:
-//      C001|Ali Hassan|03001234567|House 5 Main Blvd Lahore
+//      1|Ali Hassan|03001234567|House 5 Main Blvd Lahore
 void StorageManagement::loadCustomers(Customer** customers, int& count, int maxCap)
 {
     count = 0;
@@ -134,19 +134,15 @@ void StorageManagement::loadCustomers(Customer** customers, int& count, int maxC
         if (line.empty()) continue;
 
         stringstream ss(line);
-        string id, name, phone, address;
+        string idStr, name, phone, address;
 
-        if (!getline(ss, id,      '|')) continue;
+        if (!getline(ss, idStr,   '|')) continue;
         if (!getline(ss, name,    '|')) continue;
         if (!getline(ss, phone,   '|')) continue;
         if (!getline(ss, address, '|')) continue;
 
-        Customer* c   = new Customer();
-        c->customerID = id;
-        c->name       = name;
-        c->phone      = phone;
-        c->address    = address;
-
+        // Use the teammate's constructor: Customer(int id, name, phone, address)
+        Customer* c = new Customer(stoi(idStr), name, phone, address);
         customers[count++] = c;
     }
     file.close();
@@ -154,9 +150,9 @@ void StorageManagement::loadCustomers(Customer** customers, int& count, int maxC
 
 //  loadParcels
 //  File format (fields separated by '|'):
-//      trackingID|customerID|source|destination|status|weight|priority
+//      trackingId|customerId|source|destination|weight|priority|status
 //  Example:
-//      P001|C001|Lahore|Karachi|Pending|2.5|1
+//      1|1|Lahore|Karachi|2.5|1|0
 void StorageManagement::loadParcels(Parcel** parcels, int& count, int maxCap)
 {
     count = 0;
@@ -173,25 +169,20 @@ void StorageManagement::loadParcels(Parcel** parcels, int& count, int maxCap)
         if (line.empty()) continue;
 
         stringstream ss(line);
-        string tid, cid, src, dst, status, weightStr, priorityStr;
+        string tidStr, cidStr, src, dst, weightStr, priorityStr, statusStr;
 
-        if (!getline(ss, tid,         '|')) continue;
-        if (!getline(ss, cid,         '|')) continue;
+        if (!getline(ss, tidStr,      '|')) continue;
+        if (!getline(ss, cidStr,      '|')) continue;
         if (!getline(ss, src,         '|')) continue;
         if (!getline(ss, dst,         '|')) continue;
-        if (!getline(ss, status,      '|')) continue;
         if (!getline(ss, weightStr,   '|')) continue;
         if (!getline(ss, priorityStr, '|')) continue;
+        if (!getline(ss, statusStr,   '|')) continue;
 
-        Parcel* p       = new Parcel();
-        p->trackingID   = tid;
-        p->customerID   = cid;
-        p->source       = src;
-        p->destination  = dst;
-        p->status       = status;
-        p->weight       = stod(weightStr);
-        p->priority     = stoi(priorityStr);
-
+        // Use the teammate's constructor:
+        // Parcel(int trackingId, int customerId, src, dst, weight, priority, status)
+        Parcel* p = new Parcel(stoi(tidStr), stoi(cidStr), src, dst,
+                               stod(weightStr), stoi(priorityStr), stoi(statusStr));
         parcels[count++] = p;
     }
     file.close();
@@ -244,10 +235,10 @@ void StorageManagement::saveCustomers(Customer** customers, int count)
 
     for (int i = 0; i < count; i++)
     {
-        file << customers[i]->customerID << "|"
-             << customers[i]->name       << "|"
-             << customers[i]->phone      << "|"
-             << customers[i]->address    << "\n";
+        file << customers[i]->id      << "|"
+             << customers[i]->name    << "|"
+             << customers[i]->phone   << "|"
+             << customers[i]->address << "\n";
     }
     file.close();
 }
@@ -264,13 +255,13 @@ void StorageManagement::saveParcels(Parcel** parcels, int count)
 
     for (int i = 0; i < count; i++)
     {
-        file << parcels[i]->trackingID   << "|"
-             << parcels[i]->customerID   << "|"
-             << parcels[i]->source       << "|"
-             << parcels[i]->destination  << "|"
-             << parcels[i]->status       << "|"
-             << parcels[i]->weight       << "|"
-             << parcels[i]->priority     << "\n";
+        file << parcels[i]->trackingId  << "|"
+             << parcels[i]->customerId  << "|"
+             << parcels[i]->source      << "|"
+             << parcels[i]->destination << "|"
+             << parcels[i]->weight      << "|"
+             << parcels[i]->priority    << "|"
+             << parcels[i]->status      << "\n";
     }
     file.close();
 }

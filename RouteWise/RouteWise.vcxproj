@@ -19,10 +19,20 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="CityGraph.cpp" />
+    <ClCompile Include="customer.cpp" />
+    <ClCompile Include="DeliveryQueue.cpp" />
+    <ClCompile Include="MemTracker.cpp" />
+    <ClCompile Include="Parcel.cpp" />
     <ClCompile Include="RouteWiseSystem.cpp" />
     <ClCompile Include="StorageManagement.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="CityGraph.h" />
+    <ClInclude Include="customer.h" />
+    <ClInclude Include="DeliveryQueue.h" />
+    <ClInclude Include="MemTracker.h" />
+    <ClInclude Include="Parcel.h" />
     <ClInclude Include="StorageManagement.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

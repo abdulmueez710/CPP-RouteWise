@@ -1,28 +1,11 @@
 #pragma once
 #include <string>
+#include "customer.h"   // struct Customer (teammate implementation)
+#include "Parcel.h"     // struct Parcel   (teammate implementation)
 using namespace std;
 
-// Temporary structs - will be replaced with the linked list, graphs
-
-struct Customer
-{
-    string customerID;
-    string name;
-    string phone;
-    string address;
-};
-
-struct Parcel
-{
-    string trackingID;
-    string customerID;
-    string source;
-    string destination;
-    string status;
-    double weight;
-    int    priority;
-};
-
+// Road — the only plain-data type owned by StorageManagement.
+// Customer and Parcel are now defined in their own teammate headers above.
 struct Road
 {
     string source;
@@ -32,7 +15,6 @@ struct Road
 
 //  Manages four text files: locations.txt | roads.txt | customers.txt | parcels.txt
 //  All fields are separated by '|' so spaces in values are safe.
-
 
 class StorageManagement
 {
@@ -44,9 +26,11 @@ public:
     // locations are plain strings
     void loadLocations(string locations[], int& count, int maxCap);
 
-    // roads, customers, parcels: caller passes pointer-arrays;
-    // each slot is filled with a 'new'-allocated object
-    void loadRoads    (Road**     roads,     int& count, int maxCap);
+    // roads: caller passes pointer-array; each slot filled with new Road()
+    void loadRoads(Road** roads, int& count, int maxCap);
+
+    // customers / parcels: load/save stubs — teammate implementations
+    // will fill these in using their own Customer / Parcel constructors.
     void loadCustomers(Customer** customers, int& count, int maxCap);
     void loadParcels  (Parcel**   parcels,   int& count, int maxCap);
 
@@ -56,3 +40,4 @@ public:
     void saveCustomers(Customer** customers, int count);
     void saveParcels  (Parcel**   parcels,   int count);
 };
+
