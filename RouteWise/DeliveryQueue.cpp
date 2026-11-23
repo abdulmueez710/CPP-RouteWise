@@ -129,12 +129,12 @@ void DeliveryQueue::display() const
     while (current != nullptr)
     {
         Parcel* p = current->data;
-        cout << pos++          << "    "
-             << p->trackingID  << "   "
-             << p->customerID  << "        "
-             << p->source      << " -> "
-             << p->destination << "   "
-             << p->status      << "\n";
+        cout << pos++           << "    "
+             << p->trackingId   << "   "
+             << p->customerId   << "        "
+             << p->source       << " -> "
+             << p->destination  << "   "
+             << statusToString(p->status) << "\n";
         current = current->next;
     }
     cout << "========================================\n";
