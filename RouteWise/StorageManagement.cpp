@@ -5,8 +5,7 @@
 #include <string>
 using namespace std;
 
-//  Helper: getline wrapper that also strips a trailing '\r'
-//  so the code works on both Windows (CRLF) and Unix (LF).
+// Strips trailing '\r' so files saved on Windows parse correctly on any platform.
 static bool safeGetline(istream& in, string& out)
 {
     if (!getline(in, out)) return false;
@@ -15,9 +14,8 @@ static bool safeGetline(istream& in, string& out)
     return true;
 }
 
-//  initializeFiles
-//  Creates any missing .txt files so the rest of the program
-//  can always assume the files exist.
+// Creates any of the 4 data files that don't exist yet.
+// Opening with ifstream to check existence, ofstream to create.
 void StorageManagement::initializeFiles()
 {
     const char* files[] = {
@@ -29,21 +27,14 @@ void StorageManagement::initializeFiles()
 
     for (int i = 0; i < 4; i++)
     {
-        // Try opening for reading — if it fails the file is absent
         ifstream check(files[i]);
         if (!check.is_open())
         {
-            // Create an empty file
             ofstream create(files[i]);
             if (create.is_open())
-            {
                 cout << "[Storage] Created missing file: " << files[i] << "\n";
-                create.close();
-            }
             else
-            {
                 cout << "[Storage] WARNING: Could not create " << files[i] << "\n";
-            }
         }
         else
         {
@@ -52,11 +43,7 @@ void StorageManagement::initializeFiles()
     }
 }
 
-//  loadLocations
-//  File format (one city name per line):
-//      Lahore
-//      Karachi
-//      Islamabad
+// File format: one city name per line.
 void StorageManagement::loadLocations(string locations[], int& count, int maxCap)
 {
     count = 0;
@@ -76,11 +63,7 @@ void StorageManagement::loadLocations(string locations[], int& count, int maxCap
     file.close();
 }
 
-//  loadRoads
-//  File format (fields separated by '|'):
-//      source|destination|distance
-//  Example:
-//      Lahore|Karachi|1200
+// File format: source|destination|distance
 void StorageManagement::loadRoads(Road** roads, int& count, int maxCap)
 {
     count = 0;
@@ -103,7 +86,7 @@ void StorageManagement::loadRoads(Road** roads, int& count, int maxCap)
         if (!getline(ss, dst,     '|')) continue;
         if (!getline(ss, distStr, '|')) continue;
 
-        Road* r    = new Road();
+        Road* r       = new Road();
         r->source      = src;
         r->destination = dst;
         r->distance    = stoi(distStr);
@@ -113,11 +96,7 @@ void StorageManagement::loadRoads(Road** roads, int& count, int maxCap)
     file.close();
 }
 
-//  loadCustomers
-//  File format (fields separated by '|'):
-//      id|name|phone|address
-//  Example:
-//      1|Ali Hassan|03001234567|House 5 Main Blvd Lahore
+// File format: id|name|phone|address
 void StorageManagement::loadCustomers(Customer** customers, int& count, int maxCap)
 {
     count = 0;
@@ -141,18 +120,12 @@ void StorageManagement::loadCustomers(Customer** customers, int& count, int maxC
         if (!getline(ss, phone,   '|')) continue;
         if (!getline(ss, address, '|')) continue;
 
-        // Use the teammate's constructor: Customer(int id, name, phone, address)
-        Customer* c = new Customer(stoi(idStr), name, phone, address);
-        customers[count++] = c;
+        customers[count++] = new Customer(stoi(idStr), name, phone, address);
     }
     file.close();
 }
 
-//  loadParcels
-//  File format (fields separated by '|'):
-//      trackingId|customerId|source|destination|weight|priority|status
-//  Example:
-//      1|1|Lahore|Karachi|2.5|1|0
+// File format: trackingId|customerId|source|destination|weight|priority|status
 void StorageManagement::loadParcels(Parcel** parcels, int& count, int maxCap)
 {
     count = 0;
@@ -179,16 +152,12 @@ void StorageManagement::loadParcels(Parcel** parcels, int& count, int maxCap)
         if (!getline(ss, priorityStr, '|')) continue;
         if (!getline(ss, statusStr,   '|')) continue;
 
-        // Use the teammate's constructor:
-        // Parcel(int trackingId, int customerId, src, dst, weight, priority, status)
-        Parcel* p = new Parcel(stoi(tidStr), stoi(cidStr), src, dst,
-                               stod(weightStr), stoi(priorityStr), stoi(statusStr));
-        parcels[count++] = p;
+        parcels[count++] = new Parcel(stoi(tidStr), stoi(cidStr), src, dst,
+                                      stod(weightStr), stoi(priorityStr), stoi(statusStr));
     }
     file.close();
 }
 
-//  saveLocations — overwrites locations.txt
 void StorageManagement::saveLocations(const string locations[], int count)
 {
     ofstream file("locations.txt");
@@ -204,7 +173,6 @@ void StorageManagement::saveLocations(const string locations[], int count)
     file.close();
 }
 
-//  saveRoads — overwrites roads.txt
 void StorageManagement::saveRoads(Road** roads, int count)
 {
     ofstream file("roads.txt");
@@ -223,7 +191,6 @@ void StorageManagement::saveRoads(Road** roads, int count)
     file.close();
 }
 
-//  saveCustomers — overwrites customers.txt
 void StorageManagement::saveCustomers(Customer** customers, int count)
 {
     ofstream file("customers.txt");
@@ -243,7 +210,6 @@ void StorageManagement::saveCustomers(Customer** customers, int count)
     file.close();
 }
 
-//  saveParcels — overwrites parcels.txt
 void StorageManagement::saveParcels(Parcel** parcels, int count)
 {
     ofstream file("parcels.txt");
@@ -265,3 +231,4 @@ void StorageManagement::saveParcels(Parcel** parcels, int count)
     }
     file.close();
 }
+

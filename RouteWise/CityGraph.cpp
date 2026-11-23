@@ -3,22 +3,17 @@
 #include <iomanip>
 using namespace std;
 
-// ============================================================
-//  Constructor
-//  Allocates all three dynamic structures.
-// ============================================================
 CityGraph::CityGraph(int maxV)
     : maxVertices(maxV), numVertices(0)
 {
-    // Dynamic array of city names
     locations = new string[maxVertices];
 
-    // Array of linked-list heads — all start as nullptr (no edges yet)
+    // All list heads start null — no edges yet.
     adjList = new AdjNode*[maxVertices];
     for (int i = 0; i < maxVertices; i++)
         adjList[i] = nullptr;
 
-    // 2D adjacency matrix — allocate row-by-row, zero-initialise
+    // Allocate matrix row-by-row and zero it out. 0 means no road.
     adjMatrix = new int*[maxVertices];
     for (int i = 0; i < maxVertices; i++)
     {
@@ -28,14 +23,10 @@ CityGraph::CityGraph(int maxV)
     }
 }
 
-// ============================================================
-//  Destructor
-//  Frees: each AdjNode list, adjList array, adjMatrix rows +
-//         pointer array, and the locations array.
-// ============================================================
+// Free linked list nodes first, then the head-pointer array,
+// then each matrix row, then the row-pointer array, then locations.
 CityGraph::~CityGraph()
 {
-    // Free every linked list in the adjacency list
     for (int i = 0; i < maxVertices; i++)
     {
         AdjNode* cur = adjList[i];
@@ -48,20 +39,14 @@ CityGraph::~CityGraph()
     }
     delete[] adjList;
 
-    // Free every row of the matrix, then the row-pointer array
     for (int i = 0; i < maxVertices; i++)
         delete[] adjMatrix[i];
     delete[] adjMatrix;
 
-    // Free the locations name array
     delete[] locations;
 }
 
-// ============================================================
-//  getLocationIndex
-//  Linear scan of the locations array.
-//  Returns the vertex index, or -1 if the name is not found.
-// ============================================================
+// Linear scan; returns -1 if not found.
 int CityGraph::getLocationIndex(const string& name) const
 {
     for (int i = 0; i < numVertices; i++)
@@ -70,12 +55,8 @@ int CityGraph::getLocationIndex(const string& name) const
     return -1;
 }
 
-// ============================================================
-//  addLocation
-//  Adds a new city vertex.  Returns false if:
-//    - the graph is at full capacity, or
-//    - the location already exists (no duplicates).
-// ============================================================
+// Silently returns true if the location already exists (idempotent),
+// so the restore-from-file loop doesn't need a pre-check.
 bool CityGraph::addLocation(const string& name)
 {
     if (numVertices >= maxVertices)
@@ -85,21 +66,14 @@ bool CityGraph::addLocation(const string& name)
         return false;
     }
     if (getLocationIndex(name) != -1)
-    {
-        // Already exists — silently succeed (idempotent)
-        return true;
-    }
+        return true;   // already exists
+
     locations[numVertices++] = name;
     return true;
 }
 
-// ============================================================
-//  addRoad  (undirected, weighted)
-//  Validates: both cities must exist, distance must be > 0.
-//  Prevents duplicates: if the edge already exists in the
-//  adjacency list it is updated rather than duplicated.
-//  Writes to BOTH the adjacency list AND the matrix.
-// ============================================================
+// Writes to both representations. Checks for duplicate edges and updates
+// the weight instead of inserting a second node for the same pair.
 bool CityGraph::addRoad(const string& src, const string& dest, int distance)
 {
     if (distance <= 0)
@@ -123,21 +97,19 @@ bool CityGraph::addRoad(const string& src, const string& dest, int distance)
         return false;
     }
 
-    // ---- Update adjacency matrix (symmetric) ----
+    // Matrix is symmetric for undirected graph.
     adjMatrix[u][v] = distance;
     adjMatrix[v][u] = distance;
 
-    // ---- Update adjacency list (both directions) ----
-    // Helper lambda-equivalent: update or prepend for one direction
-    // Direction u -> v
+    // u -> v direction
     {
         AdjNode* cur = adjList[u];
         bool updated = false;
         while (cur != nullptr)
         {
-            if (cur->destIndex == v)          // edge already exists
+            if (cur->destIndex == v)
             {
-                cur->weight = distance;       // update weight
+                cur->weight = distance;   // update existing edge
                 updated = true;
                 break;
             }
@@ -145,15 +117,15 @@ bool CityGraph::addRoad(const string& src, const string& dest, int distance)
         }
         if (!updated)
         {
-            AdjNode* node  = new AdjNode();
+            AdjNode* node   = new AdjNode();
             node->destIndex = v;
             node->weight    = distance;
-            node->next      = adjList[u];     // prepend to head
+            node->next      = adjList[u];   // prepend — O(1)
             adjList[u]      = node;
         }
     }
 
-    // Direction v -> u
+    // v -> u direction
     {
         AdjNode* cur = adjList[v];
         bool updated = false;
@@ -169,7 +141,7 @@ bool CityGraph::addRoad(const string& src, const string& dest, int distance)
         }
         if (!updated)
         {
-            AdjNode* node  = new AdjNode();
+            AdjNode* node   = new AdjNode();
             node->destIndex = u;
             node->weight    = distance;
             node->next      = adjList[v];
@@ -180,11 +152,6 @@ bool CityGraph::addRoad(const string& src, const string& dest, int distance)
     return true;
 }
 
-// ============================================================
-//  displayAdjacencyList
-//  Prints each vertex and its neighbour chain.
-//  Example:  Warehouse -> City Center (5 km) -> Hospital (8 km)
-// ============================================================
 void CityGraph::displayAdjacencyList() const
 {
     cout << "\n--- Adjacency List ---\n";
@@ -213,11 +180,6 @@ void CityGraph::displayAdjacencyList() const
     }
 }
 
-// ============================================================
-//  displayAdjacencyMatrix
-//  Prints a compact weighted matrix.  Rows and columns are
-//  labelled with truncated location names.
-// ============================================================
 void CityGraph::displayAdjacencyMatrix() const
 {
     cout << "\n--- Adjacency Matrix (0 = no direct road) ---\n";
@@ -227,38 +189,27 @@ void CityGraph::displayAdjacencyMatrix() const
         return;
     }
 
-    const int COL = 6;   // column width for each cell
+    const int COL = 6;   // column width
 
-    // Header row — truncated names
     cout << setw(20) << " ";
     for (int j = 0; j < numVertices; j++)
-    {
-        string label = locations[j].substr(0, COL - 1);
-        cout << setw(COL) << label;
-    }
+        cout << setw(COL) << locations[j].substr(0, COL - 1);
     cout << "\n";
 
-    // Separator
     cout << setw(20) << " ";
     for (int j = 0; j < numVertices; j++)
         cout << setw(COL) << "------";
     cout << "\n";
 
-    // Data rows
     for (int i = 0; i < numVertices; i++)
     {
-        // Row label — left-aligned, 20 chars wide
-        string rowLabel = locations[i].substr(0, 19);
-        cout << left << setw(20) << rowLabel << right;
+        cout << left << setw(20) << locations[i].substr(0, 19) << right;
         for (int j = 0; j < numVertices; j++)
             cout << setw(COL) << adjMatrix[i][j];
         cout << "\n";
     }
 }
 
-// ============================================================
-//  displayNetwork — prints both representations
-// ============================================================
 void CityGraph::displayNetwork() const
 {
     cout << "\n========================================\n";
@@ -271,9 +222,6 @@ void CityGraph::displayNetwork() const
     cout << "========================================\n";
 }
 
-// ============================================================
-//  Getters
-// ============================================================
 int CityGraph::getNumVertices() const
 {
     return numVertices;
@@ -296,3 +244,4 @@ int CityGraph::getEdgeWeight(int u, int v) const
     if (u < 0 || u >= numVertices || v < 0 || v >= numVertices) return 0;
     return adjMatrix[u][v];
 }
+

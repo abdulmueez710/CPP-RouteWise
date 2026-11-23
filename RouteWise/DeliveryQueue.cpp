@@ -3,25 +3,20 @@
 #include <iostream>
 using namespace std;
 
-// ============================================================
-//  Constructor — empty queue
-// ============================================================
 DeliveryQueue::DeliveryQueue()
     : front(nullptr), rear(nullptr), count(0)
 {
 }
 
-// ============================================================
-//  Destructor — frees all QueueNode objects.
-//  NOTE: does NOT delete the Parcel* pointers; main() owns them.
-// ============================================================
+// Walks the list and deletes every node wrapper.
+// Does NOT delete the Parcel* pointers — main() owns those.
 DeliveryQueue::~DeliveryQueue()
 {
     QueueNode* current = front;
     while (current != nullptr)
     {
         QueueNode* next = current->next;
-        delete current;          // free the node wrapper only
+        delete current;
         current = next;
     }
     front = nullptr;
@@ -29,9 +24,6 @@ DeliveryQueue::~DeliveryQueue()
     count = 0;
 }
 
-// ============================================================
-//  enqueue — adds parcel to the rear of the queue  O(1)
-// ============================================================
 void DeliveryQueue::enqueue(Parcel* parcel)
 {
     QueueNode* node = new QueueNode();
@@ -40,23 +32,18 @@ void DeliveryQueue::enqueue(Parcel* parcel)
 
     if (rear == nullptr)
     {
-        // Queue was empty; new node is both front and rear
+        // Empty queue — new node is both front and rear.
         front = node;
         rear  = node;
     }
     else
     {
-        // Link the new node after the current rear, then advance rear
         rear->next = node;
         rear       = node;
     }
     count++;
 }
 
-// ============================================================
-//  dequeue — removes and returns the front parcel  O(1)
-//  Returns nullptr if the queue is empty.
-// ============================================================
 Parcel* DeliveryQueue::dequeue()
 {
     if (front == nullptr)
@@ -70,16 +57,13 @@ Parcel* DeliveryQueue::dequeue()
 
     front = front->next;
     if (front == nullptr)
-        rear = nullptr;   // queue is now empty; reset rear too
+        rear = nullptr;   // queue became empty; must reset rear too
 
-    delete removed;       // free the node wrapper
+    delete removed;
     count--;
     return parcel;
 }
 
-// ============================================================
-//  peek — returns the front parcel without removing it  O(1)
-// ============================================================
 Parcel* DeliveryQueue::peek() const
 {
     if (front == nullptr)
@@ -90,25 +74,16 @@ Parcel* DeliveryQueue::peek() const
     return front->data;
 }
 
-// ============================================================
-//  isEmpty
-// ============================================================
 bool DeliveryQueue::isEmpty() const
 {
     return front == nullptr;
 }
 
-// ============================================================
-//  getSize
-// ============================================================
 int DeliveryQueue::getSize() const
 {
     return count;
 }
 
-// ============================================================
-//  display — prints all queued parcels in arrival order
-// ============================================================
 void DeliveryQueue::display() const
 {
     if (front == nullptr)
@@ -139,3 +114,4 @@ void DeliveryQueue::display() const
     }
     cout << "========================================\n";
 }
+
