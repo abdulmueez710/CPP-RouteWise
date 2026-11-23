@@ -3,7 +3,7 @@
 
 **Course:** CL2001 – Data Structures Lab (Semester Project)  
 **Platform:** Console-based C++ Application (Custom Data Structures — No STL Containers)  
-**Team Members:** Abdul Mueez, [Teammate 2 Name], [Teammate 3 Name]
+**Team Members:** Abdul Mueez, Kamran Abbas , Faisal Ali.
 
 ---
 
