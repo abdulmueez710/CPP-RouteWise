@@ -32,9 +32,9 @@ void StorageManagement::initializeFiles()
         {
             ofstream create(files[i]);
             if (create.is_open())
-                cout << "[Storage] Created missing file: " << files[i] << "\n";
+                cout << "Created missing file: " << files[i] << "\n";
             else
-                cout << "[Storage] WARNING: Could not create " << files[i] << "\n";
+                cout << "WARNING: Could not create " << files[i] << "\n";
         }
         else
         {
@@ -50,7 +50,7 @@ void StorageManagement::loadLocations(string locations[], int& count, int maxCap
     ifstream file("locations.txt");
     if (!file.is_open())
     {
-        cout << "[Storage] Could not open locations.txt\n";
+        cout << "Could not open locations.txt\n";
         return;
     }
 
@@ -70,7 +70,7 @@ void StorageManagement::loadRoads(Road** roads, int& count, int maxCap)
     ifstream file("roads.txt");
     if (!file.is_open())
     {
-        cout << "[Storage] Could not open roads.txt\n";
+        cout << "Could not open roads.txt\n";
         return;
     }
 
@@ -82,14 +82,14 @@ void StorageManagement::loadRoads(Road** roads, int& count, int maxCap)
         stringstream ss(line);
         string src, dst, distStr;
 
-        if (!getline(ss, src,     '|')) continue;
-        if (!getline(ss, dst,     '|')) continue;
+        if (!getline(ss, src, '|')) continue;
+        if (!getline(ss, dst, '|')) continue;
         if (!getline(ss, distStr, '|')) continue;
 
-        Road* r       = new Road();
-        r->source      = src;
+        Road* r = new Road();
+        r->source = src;
         r->destination = dst;
-        r->distance    = stoi(distStr);
+        r->distance = stoi(distStr);
 
         roads[count++] = r;
     }
@@ -103,7 +103,7 @@ void StorageManagement::loadCustomers(Customer** customers, int& count, int maxC
     ifstream file("customers.txt");
     if (!file.is_open())
     {
-        cout << "[Storage] Could not open customers.txt\n";
+        cout << "Could not open customers.txt\n";
         return;
     }
 
@@ -115,9 +115,9 @@ void StorageManagement::loadCustomers(Customer** customers, int& count, int maxC
         stringstream ss(line);
         string idStr, name, phone, address;
 
-        if (!getline(ss, idStr,   '|')) continue;
-        if (!getline(ss, name,    '|')) continue;
-        if (!getline(ss, phone,   '|')) continue;
+        if (!getline(ss, idStr, '|')) continue;
+        if (!getline(ss, name, '|')) continue;
+        if (!getline(ss, phone, '|')) continue;
         if (!getline(ss, address, '|')) continue;
 
         customers[count++] = new Customer(stoi(idStr), name, phone, address);
@@ -132,7 +132,7 @@ void StorageManagement::loadParcels(Parcel** parcels, int& count, int maxCap)
     ifstream file("parcels.txt");
     if (!file.is_open())
     {
-        cout << "[Storage] Could not open parcels.txt\n";
+        cout << "Could not open parcels.txt\n";
         return;
     }
 
@@ -144,16 +144,16 @@ void StorageManagement::loadParcels(Parcel** parcels, int& count, int maxCap)
         stringstream ss(line);
         string tidStr, cidStr, src, dst, weightStr, priorityStr, statusStr;
 
-        if (!getline(ss, tidStr,      '|')) continue;
-        if (!getline(ss, cidStr,      '|')) continue;
-        if (!getline(ss, src,         '|')) continue;
-        if (!getline(ss, dst,         '|')) continue;
-        if (!getline(ss, weightStr,   '|')) continue;
+        if (!getline(ss, tidStr, '|')) continue;
+        if (!getline(ss, cidStr, '|')) continue;
+        if (!getline(ss, src, '|')) continue;
+        if (!getline(ss, dst, '|')) continue;
+        if (!getline(ss, weightStr, '|')) continue;
         if (!getline(ss, priorityStr, '|')) continue;
-        if (!getline(ss, statusStr,   '|')) continue;
+        if (!getline(ss, statusStr, '|')) continue;
 
         parcels[count++] = new Parcel(stoi(tidStr), stoi(cidStr), src, dst,
-                                      stod(weightStr), stoi(priorityStr), stoi(statusStr));
+            stod(weightStr), stoi(priorityStr), stoi(statusStr));
     }
     file.close();
 }
@@ -163,7 +163,7 @@ void StorageManagement::saveLocations(const string locations[], int count)
     ofstream file("locations.txt");
     if (!file.is_open())
     {
-        cout << "[Storage] Could not write locations.txt\n";
+        cout << "Could not write locations.txt\n";
         return;
     }
 
@@ -178,15 +178,15 @@ void StorageManagement::saveRoads(Road** roads, int count)
     ofstream file("roads.txt");
     if (!file.is_open())
     {
-        cout << "[Storage] Could not write roads.txt\n";
+        cout << "Could not write roads.txt\n";
         return;
     }
 
     for (int i = 0; i < count; i++)
     {
-        file << roads[i]->source      << "|"
-             << roads[i]->destination << "|"
-             << roads[i]->distance    << "\n";
+        file << roads[i]->source << "|"
+            << roads[i]->destination << "|"
+            << roads[i]->distance << "\n";
     }
     file.close();
 }
@@ -196,16 +196,16 @@ void StorageManagement::saveCustomers(Customer** customers, int count)
     ofstream file("customers.txt");
     if (!file.is_open())
     {
-        cout << "[Storage] Could not write customers.txt\n";
+        cout << "Could not write customers.txt\n";
         return;
     }
 
     for (int i = 0; i < count; i++)
     {
-        file << customers[i]->id      << "|"
-             << customers[i]->name    << "|"
-             << customers[i]->phone   << "|"
-             << customers[i]->address << "\n";
+        file << customers[i]->id << "|"
+            << customers[i]->name << "|"
+            << customers[i]->phone << "|"
+            << customers[i]->address << "\n";
     }
     file.close();
 }
@@ -215,19 +215,19 @@ void StorageManagement::saveParcels(Parcel** parcels, int count)
     ofstream file("parcels.txt");
     if (!file.is_open())
     {
-        cout << "[Storage] Could not write parcels.txt\n";
+        cout << "Could not write parcels.txt\n";
         return;
     }
 
     for (int i = 0; i < count; i++)
     {
-        file << parcels[i]->trackingId  << "|"
-             << parcels[i]->customerId  << "|"
-             << parcels[i]->source      << "|"
-             << parcels[i]->destination << "|"
-             << parcels[i]->weight      << "|"
-             << parcels[i]->priority    << "|"
-             << parcels[i]->status      << "\n";
+        file << parcels[i]->trackingId << "|"
+            << parcels[i]->customerId << "|"
+            << parcels[i]->source << "|"
+            << parcels[i]->destination << "|"
+            << parcels[i]->weight << "|"
+            << parcels[i]->priority << "|"
+            << parcels[i]->status << "\n";
     }
     file.close();
 }

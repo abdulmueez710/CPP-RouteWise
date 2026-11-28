@@ -9,7 +9,7 @@ struct Road
 {
     string source;
     string destination;
-    int    distance;
+    int    distance = 0;
 };
 
 // Reads from and writes to 4 pipe-delimited text files.

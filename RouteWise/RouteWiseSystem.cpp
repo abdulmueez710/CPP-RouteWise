@@ -1,6 +1,6 @@
 #include <iostream>
 #include "StorageManagement.h"
-#include "DeliveryQueue.h"
+#include "DataStructures/Queue.h"
 #include "CityGraph.h"
 using namespace std;
 
@@ -33,47 +33,38 @@ void menu()
 
 int main()
 {
-	// --------------------------------------------------------
-	//  Storage setup
-	// --------------------------------------------------------
+
 	const int MAX = 100;
 
 	StorageManagement storage;
 
-	// Locations: plain string array (no dynamic allocation)
 	string locations[MAX];
 	int    locCount = 0;
 
-	// Roads, Customers, Parcels: pointer arrays (dynamic objects)
 	Road*     roads[MAX]     = {};
 	Customer* customers[MAX] = {};
 	Parcel*   parcels[MAX]   = {};
 	int roadCount = 0, custCount = 0, parcelCount = 0;
 
-	// ---- initialise & load ----
 	storage.initializeFiles();
 	storage.loadLocations(locations, locCount,   MAX);
 	storage.loadRoads    (roads,     roadCount,  MAX);
 	storage.loadCustomers(customers, custCount,  MAX);
 	storage.loadParcels  (parcels,   parcelCount, MAX);
 
-	cout << "\n[RouteWise] Data loaded — "
+	cout << "\nData loaded  "
 	     << locCount    << " location(s), "
 	     << roadCount   << " road(s), "
 	     << custCount   << " customer(s), "
 	     << parcelCount << " parcel(s).\n\n";
 
-	// --------------------------------------------------------
-	//  City graph (RW-401) — built from loaded or default data
-	// --------------------------------------------------------
+
 	CityGraph cityGraph(MAX);
 
 	if (locCount == 0)
 	{
-		// First run — seed default test data into arrays AND graph
-		cout << "[Graph] No locations found. Loading default city network...\n";
+		cout << "No locations found. Loading default city network...\n";
 
-		// --- 8 default locations ---
 		const char* defaultLocs[] = {
 			"Warehouse", "City Center", "University",
 			"Hospital",  "Airport",     "Railway Station",
@@ -85,7 +76,6 @@ int main()
 			cityGraph.addLocation(defaultLocs[i]);
 		}
 
-		// --- default roads (undirected, distances in km) ---
 		struct RoadSeed { const char* s; const char* d; int w; };
 		RoadSeed seeds[] = {
 			{"Warehouse",        "City Center",      5},
@@ -111,7 +101,7 @@ int main()
 			roads[roadCount++] = r;
 			cityGraph.addRoad(seeds[i].s, seeds[i].d, seeds[i].w);
 		}
-		cout << "[Graph] Default network ready: "
+		cout << "Default network ready: "
 		     << locCount << " locations, " << roadCount << " roads.\n";
 	}
 	else
@@ -126,14 +116,10 @@ int main()
 		     << cityGraph.getNumVertices() << " vertices.\n";
 	}
 
-	// --------------------------------------------------------
-	//  Delivery queues
-	// --------------------------------------------------------
-	DeliveryQueue normalQueue;   // FIFO — RW-201
 
-	// --------------------------------------------------------
-	//  Main menu loop
-	// --------------------------------------------------------
+	Queue<Parcel*> normalQueue;
+
+
 	int choice;
 	
 	do {
@@ -165,11 +151,11 @@ int main()
 			bool found = false;
 			for (int i = 0; i < parcelCount; i++)
 			{
-				if (parcels[i]->trackingId == tid)
+				if (parcels[i] != nullptr && parcels[i]->trackingId == tid)
 				{
 					normalQueue.enqueue(parcels[i]);
 					parcels[i]->status = ST_QUEUED_NORMAL;
-					cout << "[Queue] Parcel " << tid
+					cout << "Parcel " << tid
 					     << " added to Normal Delivery Queue. "
 					     << "Position: " << normalQueue.getSize() << "\n";
 					found = true;
@@ -177,7 +163,7 @@ int main()
 				}
 			}
 			if (!found)
-				cout << "[Queue] Error: Parcel with Tracking ID "
+				cout << "Error: Parcel with Tracking ID "
 				     << tid << " not found.\n";
 			break;
 		}
@@ -199,7 +185,7 @@ int main()
 			break;
 		case 9:
 			// 9.  Display Pending Deliveries (RW-201)
-			normalQueue.display();
+			displayDeliveryQueue(normalQueue);
 			break;
 		case 10:
 			// 10. Display Parcel Records 
@@ -235,12 +221,12 @@ int main()
 			break;
 		case 18:
 			// 18. Exit — save all data before quitting
-			cout << "\n[RouteWise] Saving data...\n";
+			cout << "\nSaving data...\n";
 			storage.saveLocations(locations, locCount);
 			storage.saveRoads    (roads,     roadCount);
 			storage.saveCustomers(customers, custCount);
 			storage.saveParcels  (parcels,   parcelCount);
-			cout << "[RouteWise] All data saved. Goodbye!\n";
+			cout << "All data saved. Goodbye!\n";
 			break;
 		default:
 			cout << "\nInvalid Input!\n";
@@ -251,9 +237,7 @@ int main()
 
 	} while (1);
 
-	// --------------------------------------------------------
-	//  Free all dynamically allocated memory
-	// --------------------------------------------------------
+
 	for (int i = 0; i < roadCount;   i++) delete roads[i];
 	for (int i = 0; i < custCount;   i++) delete customers[i];
 	for (int i = 0; i < parcelCount; i++) delete parcels[i];
