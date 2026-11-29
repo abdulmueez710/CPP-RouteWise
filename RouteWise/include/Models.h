@@ -1,8 +1,5 @@
-// =========================================================
-// Team Member: Member 1 (Task ID: RW-101)
 // Responsibility: Core domain models (Customer, Parcel, UrgentRequest, UndoRecord)
 // Integrated In: HashTable, DeliveryManager, ParcelTrees, RouteWiseSystem, main.cpp
-// =========================================================
 
 #ifndef MODELS_H
 #define MODELS_H
@@ -13,11 +10,9 @@
 
 using namespace std;
 
-// =========================================================
 // Team Member: Member 1 (Task ID: RW-101)
 // Responsibility: Represents a registered sender/receiver customer
 // Integrated In: RouteWiseSystem, main.cpp
-// =========================================================
 struct Customer {
     int customerId;
     string name;
@@ -32,11 +27,9 @@ struct Customer {
     void displayRow() const;
 };
 
-// =========================================================
 // Team Member: Member 1 (Task ID: RW-101)
 // Responsibility: Represents a delivery parcel tracked across all subsystems
 // Integrated In: HashTable, DeliveryManager, ParcelTrees, RouteWiseSystem
-// =========================================================
 struct Parcel {
     int parcelId;
     int senderId;
@@ -58,11 +51,9 @@ struct Parcel {
     void displayDetailed() const;
 };
 
-// =========================================================
 // Team Member: Member 2 (Task ID: RW-204)
 // Responsibility: Priority heap entry ordering urgent parcels by priority & arrival
 // Integrated In: DeliveryManager, PriorityHeap.h
-// =========================================================
 struct UrgentRequest {
     Parcel* parcel;
     int priority;
@@ -84,11 +75,9 @@ enum UndoActionType {
     UNDO_DISPATCH_URGENT
 };
 
-// =========================================================
 // Team Member: Member 1 (Task ID: RW-101) & Member 2 (Task ID: RW-203)
 // Responsibility: Stores reversible scheduling/dispatch state for Undo Stack
 // Integrated In: DeliveryManager, Stack.h
-// =========================================================
 struct UndoRecord {
     UndoActionType actionType;
     Parcel* parcel;

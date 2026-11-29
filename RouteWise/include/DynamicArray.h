@@ -1,8 +1,8 @@
-// =========================================================
+
 // Team Member: Member 1 (Task ID: RW-101)
 // Responsibility: Templated DynamicArray<T> container with automatic resizing
 // Integrated In: PriorityHeap.h, CityGraph.h, RouteWiseSystem.h
-// =========================================================
+// 
 
 #ifndef DYNAMIC_ARRAY_H
 #define DYNAMIC_ARRAY_H
@@ -11,11 +11,9 @@
 
 using namespace std;
 
-// =========================================================
 // Team Member: Member 1 (Task ID: RW-101)
 // Responsibility: Generic dynamic contiguous array replacing STL vector
 // Integrated In: PriorityHeap, CityGraph, ParcelTrees, RouteWiseSystem
-// =========================================================
 template <typename T>
 class DynamicArray {
 private:

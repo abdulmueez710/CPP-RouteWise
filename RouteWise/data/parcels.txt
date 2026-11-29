@@ -1,0 +1,16 @@
+# parcelId|senderId|receiverId|originLocationId|destinationLocationId|weightKg|priority|status
+1001|101|102|1|2|2.50|1|Queued (Normal)
+1002|101|104|1|4|4.20|4|Queued (Urgent)
+1003|103|106|3|6|1.80|2|Queued (Urgent)
+1004|105|108|5|8|6.50|1|Queued (Normal)
+1005|102|107|2|7|0.90|5|Queued (Urgent)
+1006|109|101|9|1|3.10|1|Queued (Normal)
+1007|104|110|4|10|5.00|3|Queued (Urgent)
+1008|106|103|6|3|2.00|4|Queued (Urgent)
+1009|108|105|8|5|7.40|1|Queued (Normal)
+1010|107|109|7|9|1.50|2|Queued (Urgent)
+1011|110|102|10|2|3.80|1|Queued (Normal)
+1012|101|108|1|8|2.20|3|Queued (Urgent)
+1013|103|104|3|4|4.00|1|Delivered
+1014|105|106|5|6|1.25|5|Delivered
+1015|102|109|2|9|2.75|2|Delivered

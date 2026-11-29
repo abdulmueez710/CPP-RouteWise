@@ -1,0 +1,18 @@
+# srcLocationId|destLocationId|distanceKm|roadName
+1|2|8|Central-North Expressway
+1|3|5|Eastbound Arterial
+1|5|9|West Boulevard
+1|10|3|Depot Connector
+2|6|7|Airport Access Road
+2|7|4|University Ring Road
+3|7|6|Northeast Link
+3|8|7|Industrial Corridor
+3|10|4|Midtown Bypass
+4|8|5|Harbor Coastal Highway
+4|9|4|South Bay Road
+4|10|11|South Express Link
+5|6|5|Tech-Cargo Freeway
+5|9|7|Westside Parkway
+6|7|11|Northern Outer Belt
+7|8|10|Eastern Freight Loop
+9|10|5|Southwest Metro Avenue

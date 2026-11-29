@@ -33,7 +33,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="src\CityGraph.cpp" />
     <ClCompile Include="src\DeliveryManager.cpp" />
+    <ClCompile Include="src\HashTable.cpp" />
     <ClCompile Include="src\ParcelTrees.cpp" />
     <ClCompile Include="src\Models.cpp" />
     <ClCompile Include="src\RouteWiseSystem.cpp" />

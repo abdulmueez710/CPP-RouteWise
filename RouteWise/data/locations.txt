@@ -1,0 +1,11 @@
+# locationId|name|zone
+1|Central Distribution Hub|Central
+2|Northgate Logistics Park|North
+3|Eastside Business District|East
+4|Harbor Freight Terminal|South
+5|Westfield Tech Campus|West
+6|Airport Cargo Annex|Northwest
+7|University Town Depot|Northeast
+8|Industrial Zone Sector-4|Southeast
+9|Lakeside Residential Hub|Southwest
+10|Metro Railway Yard|Central

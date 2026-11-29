@@ -1,0 +1,11 @@
+# customerId|name|phone|address|locationId
+101|Ayesha Khan|0300-1112233|14 Main Blvd, Central|1
+102|Bilal Ahmed|0301-2223344|88 Park Ave, Northgate|2
+103|Sara Malik|0302-3334455|21 Commerce St, Eastside|3
+104|Usman Tariq|0303-4445566|5 Pier Rd, Harbor|4
+105|Hina Raza|0304-5556677|40 Tech Loop, Westfield|5
+106|Zainab Ali|0305-6667788|12 Cargo Way, Airport|6
+107|Omar Farooq|0306-7778899|77 Campus Dr, University|7
+108|Hamza Siddiqui|0307-8889900|19 Foundry Ln, Sector-4|8
+109|Nadia Hussain|0308-9990011|33 Lakeview Rd, Lakeside|9
+110|Kamran Sheikh|0309-1011121|6 Station Rd, Metro Yard|10
