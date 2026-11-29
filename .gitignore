@@ -445,3 +445,5 @@ Release/
 .vscode/
 *.out
 *.o
+RouteWiseApp
+*.exe

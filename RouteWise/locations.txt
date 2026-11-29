@@ -1,0 +1,8 @@
+Warehouse
+City Center
+University
+Hospital
+Airport
+Railway Station
+Industrial Area
+Residential Area
