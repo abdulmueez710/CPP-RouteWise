@@ -326,7 +326,7 @@ int main()
         }
         default:
         {
-            cout << "  Invalid option. Please choose between 1 and 18." << endl;
+            cout << "  Invalid option. Please choose between 1 to 18." << endl;
             break;
         }
         }
