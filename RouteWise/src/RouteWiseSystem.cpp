@@ -64,8 +64,16 @@ bool RouteWiseSystem::fileExists(const string& path) const {
 }
 
 string RouteWiseSystem::resolveDataDirectory() const {
-    const char* candidates[] = { "data", "RouteWise/data", "../data", "../../data" };
-    for (int i = 0; i < 4; i++) {
+    const char* candidates[] = {
+        "data",
+        "RouteWise/data",
+        "../RouteWise/data",
+        "../data",
+        "../../data",
+        "../../RouteWise/data"
+    };
+    int numCandidates = 6;
+    for (int i = 0; i < numCandidates; i++) {
         string probe = string(candidates[i]) + "/locations.txt";
         if (fileExists(probe)) {
             return string(candidates[i]);
