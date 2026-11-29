@@ -19,14 +19,17 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="include\DeliveryManager.h" />
     <ClInclude Include="include\DynamicArray.h" />
     <ClInclude Include="include\LinkedList.h" />
     <ClInclude Include="include\Models.h" />
     <ClInclude Include="include\ParcelTrees.h" />
+    <ClInclude Include="include\PriorityHeap.h" />
     <ClInclude Include="include\Queue.h" />
     <ClInclude Include="include\Stack.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\DeliveryManager.cpp" />
     <ClCompile Include="src\ParcelTrees.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
