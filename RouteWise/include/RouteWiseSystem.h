@@ -64,6 +64,10 @@ public:
     Parcel* findParcelById(int parcelId) const;
     bool hasLocation(int locationId) const;
 
+    bool customerExists(int customerId) const;
+    bool parcelExists(int trackingId) const;
+    bool locationExists(int locationId) const;
+
     // City Graph Operations (Member 4 & Member 3)
     void displayCityLocations() const;
     void displayCityNetwork() const;
@@ -101,6 +105,9 @@ public:
     int getCustomerCount() const;
     int getParcelCount() const;
     string getDataDirectory() const;
+
+    int getLocationCount() const;
+
 };
 
 #endif

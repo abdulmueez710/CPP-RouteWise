@@ -80,6 +80,113 @@ static bool readStringInput(const string& prompt, string& outVal) {
     }
 }
 
+static bool readNewId(const RouteWiseSystem& system, const string& label, bool isParcel, int& outId) {
+    while (true) {
+        if (!readIntInput("  Enter " + label + " ID: ", outId)) {
+            return false;
+        }
+        if (outId <= 0) {
+            cout << "  Error: " << label << " ID must be positive." << endl;
+            continue;
+        }
+        bool exists = isParcel ? system.parcelExists(outId) : system.customerExists(outId);
+        if (exists) {
+            cout << "  Error: " << label << " ID already exists." << endl;
+            continue;
+        }
+        return true;
+    }
+}
+
+static bool readExistingCustomerId(const RouteWiseSystem& system, const string& prompt, int& custId) {
+    while (true) {
+        if (!readIntInput(prompt, custId)) {
+            return false;
+        }
+        if (!system.customerExists(custId)) {
+            cout << "  Error: Customer ID " << custId << " does not exist." << endl;
+            continue;
+        }
+        return true;
+    }
+}
+
+static bool readExistingLocationId(const RouteWiseSystem& system, const string& prompt, int& locId) {
+    while (true) {
+        if (!readIntInput(prompt, locId)) {
+            return false;
+        }
+        if (!system.locationExists(locId)) {
+            cout << "  Error: Location ID " << locId << " does not exist in City Network." << endl;
+            continue;
+        }
+        return true;
+    }
+}
+
+static bool readValidWeight(double& weight) {
+    while (true) {
+        if (!readDoubleInput("  Enter Weight (kg): ", weight)) {
+            return false;
+        }
+        if (weight <= 0.0) {
+            cout << "  Error: Weight must be greater than 0." << endl;
+            continue;
+        }
+        return true;
+    }
+}
+
+static bool readValidPriority(int& prio) {
+    while (true) {
+        if (!readIntInput("  Enter Priority (1=Normal, 2=Express, 3=Urgent, 4=Emergency, 5=Critical): ", prio)) {
+            return false;
+        }
+        if (prio < 1 || prio > 5) {
+            cout << "  Error: Priority must be between 1 and 5." << endl;
+            continue;
+        }
+        return true;
+    }
+}
+
+static void handleRegisterCustomer(RouteWiseSystem& system) {
+    if (system.getLocationCount() == 0) {
+        cout << "  Error: No locations registered in City Network." << endl;
+        return;
+    }
+    system.displayCityLocations();
+    int custId = 0, locId = 0;
+    string name, phone, address;
+    cout << "  (Suggested Next Customer ID: " << system.getSuggestedCustomerId() << ")" << endl;
+    if (!readNewId(system, "Customer", false, custId)) return;
+    if (!readStringInput("  Enter Full Name: ", name)) return;
+    if (!readStringInput("  Enter Phone Number: ", phone)) return;
+    if (!readStringInput("  Enter Street Address: ", address)) return;
+    if (!readExistingLocationId(system, "  Enter Location ID: ", locId)) return;
+    system.registerCustomer(custId, name, phone, address, locId);
+}
+
+static void handleRegisterParcel(RouteWiseSystem& system) {
+    if (system.getCustomerCount() == 0 || system.getLocationCount() == 0) {
+        cout << "  Error: Customers and city locations must exist before registering a parcel." << endl;
+        return;
+    }
+    system.displayAllCustomers();
+    system.displayCityLocations();
+    int pId = 0, sId = 0, rId = 0, oId = 0, dId = 0, prio = 1;
+    double weight = 0.0;
+    cout << "  (Suggested Next Parcel ID: " << system.getSuggestedParcelId() << ")" << endl;
+    if (!readNewId(system, "Parcel", true, pId)) return;
+    if (!readExistingCustomerId(system, "  Enter Sender Customer ID: ", sId)) return;
+    if (!readExistingCustomerId(system, "  Enter Receiver Customer ID: ", rId)) return;
+    if (!readExistingLocationId(system, "  Enter Origin Location ID: ", oId)) return;
+    if (!readExistingLocationId(system, "  Enter Destination Location ID: ", dId)) return;
+    if (!readValidWeight(weight)) return;
+    if (!readValidPriority(prio)) return;
+    system.addAndScheduleParcel(pId, sId, rId, oId, dId, weight, prio);
+}
+
 void menu()
 {
     cout << "========================================\n";
@@ -141,34 +248,11 @@ int main() {
         // Integrated In: RouteWiseSystem
         switch (choice) {
         case 1: {
-            // Register Customer
-            system.displayCityLocations();
-            int custId = 0, locId = 0;
-            string name, phone, address;
-            cout << "  (Suggested Next Customer ID: " << system.getSuggestedCustomerId() << ")" << endl;
-            if (!readIntInput("  Enter Customer ID: ", custId)) break;
-            if (!readStringInput("  Enter Full Name: ", name)) break;
-            if (!readStringInput("  Enter Phone Number: ", phone)) break;
-            if (!readStringInput("  Enter Street Address: ", address)) break;
-            if (!readIntInput("  Enter Location ID: ", locId)) break;
-            system.registerCustomer(custId, name, phone, address, locId);
+            handleRegisterCustomer(system);
             break;
         }
         case 2: {
-            // Register Parcel
-            system.displayAllCustomers();
-            system.displayCityLocations();
-            int pId = 0, sId = 0, rId = 0, oId = 0, dId = 0, prio = 1;
-            double weight = 0.0;
-            cout << "  (Suggested Next Parcel ID: " << system.getSuggestedParcelId() << ")" << endl;
-            if (!readIntInput("  Enter Parcel ID: ", pId)) break;
-            if (!readIntInput("  Enter Sender Customer ID: ", sId)) break;
-            if (!readIntInput("  Enter Receiver Customer ID: ", rId)) break;
-            if (!readIntInput("  Enter Origin Location ID: ", oId)) break;
-            if (!readIntInput("  Enter Destination Location ID: ", dId)) break;
-            if (!readDoubleInput("  Enter Weight (kg): ", weight)) break;
-            if (!readIntInput("  Enter Priority (1=Normal, 2=Express, 3=Urgent, 4=Emergency, 5=Critical): ", prio)) break;
-            system.addAndScheduleParcel(pId, sId, rId, oId, dId, weight, prio);
+            handleRegisterParcel(system);
             break;
         }
         case 3: {
