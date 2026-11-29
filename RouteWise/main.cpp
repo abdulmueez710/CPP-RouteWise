@@ -145,6 +145,14 @@ int main()
 
         if (choice == 18)
         {
+            if (system.saveAllData())
+            {
+                cout << "\n  [SAVED] All data written to '" << system.getDataDirectory() << "/'." << endl;
+            }
+            else
+            {
+                cout << "\n  [WARNING] Could not save one or more data files." << endl;
+            }
             cout << "\nExiting RouteWise. Goodbye!" << endl;
             break;
         }
@@ -158,16 +166,33 @@ int main()
             int custId = 0, locId = 0;
             string name, phone, address;
             cout << "  (Suggested Next Customer ID: " << system.getSuggestedCustomerId() << ")" << endl;
+
             if (!readIntInput("  Enter Customer ID: ", custId))
                 break;
+            if (system.customerExists(custId))
+            {
+                cout << "  Error: Customer ID " << custId << " already exists. Returning to menu." << endl;
+                break;
+            }
+
             if (!readStringInput("  Enter Full Name: ", name))
                 break;
             if (!readStringInput("  Enter Phone Number: ", phone))
                 break;
             if (!readStringInput("  Enter Street Address: ", address))
                 break;
-            if (!readIntInput("  Enter Location ID: ", locId))
+
+            while (true)
+            {
+                if (!readIntInput("  Enter Location ID: ", locId))
+                    break;
+                if (system.locationExists(locId))
+                    break;
+                cout << "  Error: Location ID " << locId << " does not exist. Please enter a valid Location ID." << endl;
+            }
+            if (!system.locationExists(locId))
                 break;
+
             system.registerCustomer(custId, name, phone, address, locId);
             break;
         }
@@ -179,16 +204,62 @@ int main()
             int pId = 0, sId = 0, rId = 0, oId = 0, dId = 0, prio = 1;
             double weight = 0.0;
             cout << "  (Suggested Next Parcel ID: " << system.getSuggestedParcelId() << ")" << endl;
-            if (!readIntInput("  Enter Parcel ID: ", pId))
+
+            while (true)
+            {
+                if (!readIntInput("  Enter Parcel ID: ", pId))
+                    break;
+                if (!system.parcelExists(pId))
+                    break;
+                cout << "  Error: Parcel ID " << pId << " already exists. Please enter a unique Parcel ID." << endl;
+            }
+            if (system.parcelExists(pId))
                 break;
-            if (!readIntInput("  Enter Sender Customer ID: ", sId))
+
+            while (true)
+            {
+                if (!readIntInput("  Enter Sender Customer ID: ", sId))
+                    break;
+                if (system.customerExists(sId))
+                    break;
+                cout << "  Error: Customer ID " << sId << " not found. Please enter a registered Customer ID." << endl;
+            }
+            if (!system.customerExists(sId))
                 break;
-            if (!readIntInput("  Enter Receiver Customer ID: ", rId))
+
+            while (true)
+            {
+                if (!readIntInput("  Enter Receiver Customer ID: ", rId))
+                    break;
+                if (system.customerExists(rId))
+                    break;
+                cout << "  Error: Customer ID " << rId << " not found. Please enter a registered Customer ID." << endl;
+            }
+            if (!system.customerExists(rId))
                 break;
-            if (!readIntInput("  Enter Origin Location ID: ", oId))
+
+            while (true)
+            {
+                if (!readIntInput("  Enter Origin Location ID: ", oId))
+                    break;
+                if (system.locationExists(oId))
+                    break;
+                cout << "  Error: Location ID " << oId << " does not exist. Please enter a valid Location ID." << endl;
+            }
+            if (!system.locationExists(oId))
                 break;
-            if (!readIntInput("  Enter Destination Location ID: ", dId))
+
+            while (true)
+            {
+                if (!readIntInput("  Enter Destination Location ID: ", dId))
+                    break;
+                if (system.locationExists(dId))
+                    break;
+                cout << "  Error: Location ID " << dId << " does not exist. Please enter a valid Location ID." << endl;
+            }
+            if (!system.locationExists(dId))
                 break;
+
             if (!readDoubleInput("  Enter Weight (kg): ", weight))
                 break;
             if (!readIntInput("  Enter Priority (1=Normal, 2=Express, 3=Urgent, 4=Emergency, 5=Critical): ", prio))

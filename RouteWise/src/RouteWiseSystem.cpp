@@ -406,6 +406,26 @@ bool RouteWiseSystem::hasLocation(int locationId) const
     return cityGraph.hasLocation(locationId);
 }
 
+bool RouteWiseSystem::customerExists(int customerId) const
+{
+    return findCustomerById(customerId) != nullptr;
+}
+
+bool RouteWiseSystem::parcelExists(int trackingId) const
+{
+    return parcelTable.search(trackingId) != nullptr;
+}
+
+bool RouteWiseSystem::locationExists(int locationId) const
+{
+    return cityGraph.hasLocation(locationId);
+}
+
+int RouteWiseSystem::getLocationCount() const
+{
+    return cityGraph.getLocationCount();
+}
+
 void RouteWiseSystem::displayCityLocations() const
 {
     cityGraph.displayLocationsTable();
