@@ -19,19 +19,24 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="include\CityGraph.h" />
     <ClInclude Include="include\DeliveryManager.h" />
     <ClInclude Include="include\DynamicArray.h" />
+    <ClInclude Include="include\HashTable.h" />
     <ClInclude Include="include\LinkedList.h" />
     <ClInclude Include="include\Models.h" />
     <ClInclude Include="include\ParcelTrees.h" />
     <ClInclude Include="include\PriorityHeap.h" />
     <ClInclude Include="include\Queue.h" />
+    <ClInclude Include="include\RouteWiseSystem.h" />
     <ClInclude Include="include\Stack.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="main.cpp" />
     <ClCompile Include="src\DeliveryManager.cpp" />
     <ClCompile Include="src\ParcelTrees.cpp" />
     <ClCompile Include="src\Models.cpp" />
+    <ClCompile Include="src\RouteWiseSystem.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
