@@ -340,6 +340,7 @@ bool CityGraph::findShortestPath(int srcLocationId, int destLocationId, int &out
     return true;
 }
 
+
 void CityGraph::computePrimMST(int startLocationId) const
 {
     if (locations.isEmpty())
