@@ -19,21 +19,19 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="CityGraph.cpp" />
-    <ClCompile Include="customer.cpp" />
-    <ClCompile Include="DeliveryQueue.cpp" />
-    <ClCompile Include="MemTracker.cpp" />
-    <ClCompile Include="Parcel.cpp" />
-    <ClCompile Include="RouteWiseSystem.cpp" />
-    <ClCompile Include="StorageManagement.cpp" />
+    <ClInclude Include="include\DeliveryManager.h" />
+    <ClInclude Include="include\DynamicArray.h" />
+    <ClInclude Include="include\LinkedList.h" />
+    <ClInclude Include="include\Models.h" />
+    <ClInclude Include="include\ParcelTrees.h" />
+    <ClInclude Include="include\PriorityHeap.h" />
+    <ClInclude Include="include\Queue.h" />
+    <ClInclude Include="include\Stack.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="CityGraph.h" />
-    <ClInclude Include="customer.h" />
-    <ClInclude Include="DeliveryQueue.h" />
-    <ClInclude Include="MemTracker.h" />
-    <ClInclude Include="Parcel.h" />
-    <ClInclude Include="StorageManagement.h" />
+    <ClCompile Include="src\DeliveryManager.cpp" />
+    <ClCompile Include="src\ParcelTrees.cpp" />
+    <ClCompile Include="src\Models.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
@@ -94,6 +92,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -128,6 +127,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
